@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter Size PDF Generator</title>
+
+<!-- html2pdf -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    padding:30px;
+    background:#f5f5f5;
+    font-family:Arial, sans-serif;
+}
+
+/* Button */
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#2563eb;
+    color:white;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* LETTER SIZE PAGE */
+#pdfContent{
+    width:8.5in;
+    min-height:11in;
+    margin:20px auto;
+    background:white;
+    padding:0.5in;
+    box-sizing:border-box;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+}
+
+/* Headers */
+.title{
+    font-size:32pt;
+    font-weight:bold;
+    color:red;
+}
+
+.subtitle{
+    font-size:18pt;
+    color:gray;
+}
+
+.center{
+    text-align:center;
+}
+
+.message{
+    text-align:center;
+    font-size:18pt;
+    font-weight:bold;
+}
+
+/* Tables */
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    margin-top:10px;
+}
+
+td, th{
+    border:1px solid black;
+    padding:10px;
+    text-align:left;
+    font-size:12pt;
+}
+
+.table2 td{
+    border:1px dashed black;
+}
+
+.col1{
+    width:60%;
+}
+
+.col2{
+    width:40%;
+}
+
+/* Spacing */
+.break-space-sm{
+    height:10px;
+}
+
+.break-space-md{
+    height:25px;
+}
+
+.break-space-lg{
+    height:50px;
+}
+
+.break-space-xl{
+    height:80px;
+}
+
+</style>
+</head>
+<body>
+
+<button onclick="generatePDF()">Download PDF</button>
+
+<div id="pdfContent">
+
+    <div class="title">Hello</div>
+
+    <div class="subtitle">World</div>
+
+    <div class="center" style="font-size:20pt;font-weight:bold;">
+        Art and Troy
+    </div>
+
+    <!-- TABLE 1 -->
+    <table>
+
+        <tr>
+            <td>Column 1</td>
+            <td>Column 2</td>
+            <td>Column 3</td>
+        </tr>
+
+        <tr>
+            <td rowspan="2">Normal Text</td>
+            <td colspan="2">Normal Text</td>
+        </tr>
+
+        <tr>
+            <td colspan="2">Normal Text</td>
+        </tr>
+
+        <tr>
+            <td>New Row Col 1</td>
+            <td colspan="2">
+                This spans until Column 3 (End Line)
+            </td>
+        </tr>
+
+    </table>
+
+    <div class="break-space-xl"></div>
+
+    <div class="message">
+        This is the second section of the document
+    </div>
+
+    <div class="break-space-lg"></div>
+    <div class="break-space-sm"></div>
+
+    <!-- TABLE 2 -->
+    <table class="table2">
+
+        <tr>
+            <td class="col1">Normal Text</td>
+            <td class="col2">Normal Text</td>
+        </tr>
+
+        <tr>
+            <td class="col1">Normal Text</td>
+            <td class="col2">Normal Text</td>
+        </tr>
+
+        <tr>
+            <td class="col1">Normal Text</td>
+            <td class="col2">Normal Text</td>
+        </tr>
+
+        <tr>
+            <td class="col1">Normal Text</td>
+            <td class="col2">Normal Text</td>
+        </tr>
+
+        <tr>
+            <td class="col1">Normal Text</td>
+            <td class="col2">Normal Text</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<script>
+
+function generatePDF() {
+
+    const element = document.getElementById('pdfContent');
+
+    html2pdf()
+        .set({
+
+            filename: 'Document.pdf',
+
+            margin: [0.5, 0.5, 0.5, 0.5],
+
+            image: {
+                type: 'jpeg',
+                quality: 1
+            },
+
+            html2canvas: {
+                scale: 3,
+                useCORS: true
+            },
+
+            jsPDF: {
+                unit: 'in',
+                format: 'letter',
+                orientation: 'portrait'
+            },
+
+            pagebreak: {
+                mode: ['avoid-all', 'css', 'legacy']
+            }
+
+        })
+        .from(element)
+        .save();
+}
+
+</script>
+
+</body>
+</html>
