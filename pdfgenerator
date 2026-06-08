@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Hot Question PDF</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            padding:20px;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            font-weight:bold;
+            margin-bottom:5px;
+        }
+
+        input{
+            width:300px;
+            padding:8px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin-top:20px;
+        }
+
+        table{
+            border-collapse:collapse;
+        }
+
+        td{
+            padding:8px;
+        }
+
+    </style>
+</head>
+<body>
+
+<h2>Hot Question Form</h2>
+
+<div class="form-group">
+    <label>Name</label>
+    <input type="text" id="name">
+</div>
+
+<div class="form-group">
+    <label>Age</label>
+    <input type="text" id="age">
+</div>
+
+<div class="form-group">
+    <label>Country</label>
+    <input type="text" id="country">
+</div>
+
+<div class="form-group">
+    <label>Nationality</label>
+    <input type="text" id="nationality">
+</div>
+
+<h3>Questions</h3>
+
+<table>
+
+<tr>
+    <td>1. Is the Pacific Ocean the largest ocean on Earth?</td>
+
+    <td>
+        <input type="radio" name="q1" value="YES">
+        YES
+    </td>
+
+    <td>
+        <input type="radio" name="q1" value="NO">
+        NO
+    </td>
+</tr>
+
+<tr>
+    <td>2. Does sound travel faster through a vacuum than through air?</td>
+
+    <td>
+        <input type="radio" name="q2" value="YES">
+        YES
+    </td>
+
+    <td>
+        <input type="radio" name="q2" value="NO">
+        NO
+    </td>
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="generatePdf()">
+    Export PDF
+</button>
+
+<script>
+
+function generatePdf(){
+
+    const name =
+        document.getElementById("name").value;
+
+    const age =
+        document.getElementById("age").value;
+
+    const country =
+        document.getElementById("country").value;
+
+    const nationality =
+        document.getElementById("nationality").value;
+
+    const q1 =
+        document.querySelector('input[name="q1"]:checked')?.value || "";
+
+    const q2 =
+        document.querySelector('input[name="q2"]:checked')?.value || "";
+
+    const body = [
+
+        [
+            {
+                text: 'Question',
+                bold:true
+            },
+
+            {
+                text:'YES',
+                bold:true
+            },
+
+            {
+                text:'NO',
+                bold:true
+            }
+        ],
+
+        [
+            '1. Is the Pacific Ocean the largest ocean on Earth?',
+
+            q1 === 'YES'
+                ? '◯ YES'
+                : 'YES',
+
+            q1 === 'NO'
+                ? '◯ NO'
+                : 'NO'
+        ],
+
+        [
+            '2. Does sound travel faster through a vacuum than through air?',
+
+            q2 === 'YES'
+                ? '◯ YES'
+                : 'YES',
+
+            q2 === 'NO'
+                ? '◯ NO'
+                : 'NO'
+        ]
+
+    ];
+
+    const docDefinition = {
+
+        pageSize:'A4',
+
+        pageMargins:[40,40,40,40],
+
+        content:[
+
+            {
+                text:'LOGO HERE',
+                bold:true,
+                margin:[0,0,0,20]
+            },
+
+            {
+                text:'Hot Question',
+                fontSize:18,
+                bold:true,
+                margin:[0,0,0,15]
+            },
+
+            {
+                table:{
+
+                    widths:[120,'*'],
+
+                    body:[
+
+                        ['NAME', name],
+                        ['AGE', age],
+                        ['COUNTRY', country],
+                        ['NATIONALITY', nationality]
+
+                    ]
+
+                },
+
+                margin:[0,0,0,20]
+            },
+
+            {
+                table:{
+
+                    widths:['*',60,60],
+
+                    body:body
+
+                }
+            }
+
+        ]
+    };
+
+    pdfMake
+        .createPdf(docDefinition)
+        .download("HotQuestion.pdf");
+}
+
+</script>
+
+</body>
+</html>
